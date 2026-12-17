@@ -64,7 +64,7 @@ svg.wave path{fill:none;stroke-width:3;stroke-dasharray:600;stroke-dashoffset:60
 @media(max-width:700px){.cover{grid-template-columns:1fr}.orb{max-width:160px}.slide{padding:5vh 6vw 12vh;overflow-y:auto}html,body{cursor:auto}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
-#cur{display:none}
+#cur{display:block;left:0;top:0;width:38px;height:38px;margin:-19px;border:1.5px solid rgba(143,216,255,.65);border-radius:50%;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}#cur.h{width:74px;height:74px;margin:-37px;background:rgba(143,216,255,.12);border-color:#e8c98a}#dot{position:fixed;left:0;top:0;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#fff;box-shadow:0 0 14px #8fd8ff;z-index:61;pointer-events:none}@media(pointer:coarse){#cur,#dot{display:none}}
 .aur{position:fixed;inset:-20%;z-index:0;background:radial-gradient(40% 40% at 20% 30%,rgba(143,216,255,.16),transparent),radial-gradient(35% 35% at 80% 70%,rgba(255,61,129,.15),transparent),radial-gradient(30% 30% at 60% 20%,rgba(255,176,32,.09),transparent);animation:aur 18s ease-in-out infinite alternate}
 @keyframes aur{to{transform:translate(4%,-3%) rotate(8deg) scale(1.1)}}
 
@@ -118,8 +118,21 @@ h3{font-weight:700;letter-spacing:-.01em}
 @keyframes wv{50%{transform:translateY(-14px)}}
 .ring{position:absolute;left:50%;top:50%;width:10vmin;height:10vmin;margin:-5vmin;border:1px solid rgba(143,216,255,.45);border-radius:50%;animation:rg 6s ease-out infinite;animation-delay:calc(var(--k)*1.5s);z-index:-1}
 @keyframes rg{from{transform:scale(.2);opacity:.9}to{transform:scale(14);opacity:0}}
+
+.im{height:14vh}.mini{padding:1em 1.2em}.mini h3{font-size:1em}
+.flow{position:relative}.flow::after{content:"";position:absolute;top:50%;left:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 20px 6px var(--cy);animation:trav 4s ease-in-out infinite;pointer-events:none}
+@keyframes trav{from{left:0}to{left:calc(100% - 14px)}}
+.node small{display:block;font-weight:600;color:var(--mut);font-size:.7em;margin-top:.3em}
+.orbit{position:relative;width:100%;max-width:420px;aspect-ratio:1;justify-self:center}
+.orbit .rg1,.orbit .rg2{position:absolute;border-radius:50%;border:1px dashed rgba(255,255,255,.18)}.rg1{inset:0}.rg2{inset:24%;border-style:solid;border-color:rgba(143,216,255,.25)}
+.core{position:absolute;inset:34%;border-radius:50%;display:grid;place-content:center;text-align:center;font:700 1.1em Unbounded;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.25),rgba(143,216,255,.06));border:1px solid rgba(255,255,255,.25);box-shadow:0 0 60px rgba(143,216,255,.3)}
+.core small{font:600 .55em Manrope;color:var(--mut)}
+.ob{position:absolute;inset:0;animation:spin 28s linear infinite}.ob>i{position:absolute;inset:0;transform:rotate(var(--a))}
+.ob>i>b{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:.45em .9em;border-radius:99px;font:600 .78em Manrope;white-space:nowrap;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);animation:cs 28s linear infinite}
+@keyframes cs{from{transform:translate(-50%,-50%) rotate(calc(-1*var(--a)))}to{transform:translate(-50%,-50%) rotate(calc(-1*var(--a) - 360deg))}}
+@media(max-width:700px){.orbit{max-width:240px}}
 </style></head><body>
-<div class="aur"></div><canvas id="bg"></canvas><div id="glow"></div><div id="bar"></div><div id="wipe"></div><div id="cur"></div>
+<div class="aur"></div><canvas id="bg"></canvas><div id="glow"></div><div id="bar"></div><div id="wipe"></div><div id="cur"></div><div id="dot"></div>
 
 
 <main class="stage" id="stage">
@@ -130,7 +143,7 @@ h3{font-weight:700;letter-spacing:-.01em}
 <div class="r" style="--i:3;margin-top:3vh">
 <span class="chip">Saurabh Rupnar (07)</span><span class="chip">Samar Bhagat (13)</span><span class="chip">Parth Khsite (02)</span><span class="chip">Sairaj Misal (11)</span><span class="chip">Rupesh Sawant (25)</span></div>
 <p class="r" style="--i:4;margin-top:2vh;color:var(--mut)">Professor: <b style="color:var(--ink)">Sachin Shahare</b></p></div>
-<div class="orb r" style="--i:2"></div></div></section>
+<div class="orbit r" style="--i:2"><i class="rg1"></i><i class="rg2"></i><div class="core">MCU<small>the brain</small></div><div class="ob"><i style="--a:0deg"><b>Temperature</b></i><i style="--a:60deg"><b>Light</b></i><i style="--a:120deg"><b>Motion</b></i><i style="--a:180deg"><b>Gas</b></i><i style="--a:240deg"><b>Pressure</b></i><i style="--a:300deg"><b>Distance</b></i></div></div></div></section>
 
 <section class="slide"><p class="tag r" style="--i:0">Definition</p><h2 class="r" style="--i:1">What is a sensor?</h2>
 <p class="sub r" style="--i:2;font-size:1.5em;margin:0 0 4vh;color:var(--ink)">A sensor measures a <b style="color:var(--cy)">physical quantity</b> and converts it into an electrical signal that a person or an instrument can read. Simple idea: it is the eyes, ears and skin of a circuit.</p>
@@ -139,8 +152,10 @@ h3{font-weight:700;letter-spacing:-.01em}
 <div class="card hot r" style="--i:4"><h3>Output signals</h3>Voltage, current, charge or resistance, depending on the sensor.</div>
 <div class="card pink r" style="--i:5"><h3>Applications</h3>Temperature monitoring, motion detection, pressure measurement, light sensing.</div></div></section>
 
+<section class="slide"><p class="tag r" style="--i:0">Real life</p><h2 class="r" style="--i:1">Sensors in your pocket</h2><p class="sub r" style="--i:2;margin:0 0 3vh;color:var(--ink)">A smartphone carries 10+ sensors. You use them every day without noticing.</p><div class="grid"><div class="card mini r" style="--i:3"><h3>Ambient light</h3>Auto-brightness</div><div class="card mini r" style="--i:4"><h3>Proximity</h3>Turns the screen off during a call</div><div class="card mini r" style="--i:5"><h3>Accelerometer</h3>Rotates the screen, counts steps</div><div class="card mini r" style="--i:6"><h3>Gyroscope</h3>Tilt control in games and AR</div><div class="card mini r" style="--i:7"><h3>Magnetometer</h3>Compass in maps</div><div class="card mini r" style="--i:8"><h3>Barometer</h3>Air pressure gives altitude</div><div class="card mini r" style="--i:9"><h3>Fingerprint</h3>Capacitive touch unlock</div><div class="card mini r" style="--i:10"><h3>Microphone</h3>Sound becomes a voltage signal</div></div></section>
+
 <section class="slide"><p class="tag r" style="--i:0">Block diagram</p><h2 class="r" style="--i:1">Sensor signal path</h2>
-<div class="flow r" style="--i:2"><div class="node" style="--k:0">Physical input</div><span class="arrow">➜</span><div class="node" style="--k:1">Signal conditioning</div><span class="arrow">➜</span><div class="node" style="--k:2">ADC</div><span class="arrow">➜</span><div class="node" style="--k:3">Digital system</div></div>
+<div class="flow r" style="--i:2"><div class="node" style="--k:0">Physical input<small>temperature, light, force</small></div><span class="arrow">➜</span><div class="node" style="--k:1">Signal conditioning<small>amplify + filter</small></div><span class="arrow">➜</span><div class="node" style="--k:2">ADC<small>analog to 0s and 1s</small></div><span class="arrow">➜</span><div class="node" style="--k:3">Digital system<small>microcontroller reads it</small></div></div>
 <div class="grid">
 <div class="card r" style="--i:3"><h3>Excitation (Vcc)</h3>The supply that powers the sensor.</div>
 <div class="card r" style="--i:4"><h3>Sensor element</h3>Detects the physical parameter and turns it into an electrical signal.</div>
@@ -164,7 +179,7 @@ h3{font-weight:700;letter-spacing:-.01em}
 
 <section class="slide"><p class="tag r" style="--i:0">Sensor type 1</p><h2 class="r" style="--i:2">Temperature sensors</h2>
 <div class="grid">
-<div class="card r" style="--i:2"><div class="imr"><img class="im" src="images/thermocouple.jpg" alt="Thermocouple" loading="lazy" onerror="this.remove()"><img class="im" src="images/thermistor.jpg" alt="Thermistor" loading="lazy" onerror="this.remove()"></div><h3>Types</h3>Thermocouples, thermistors, RTDs, infrared sensors.</div>
+<div class="card r" style="--i:2"><div class="imr"><img class="im" src="https://m.media-amazon.com/images/I/31fM609MzwL._SX342_SY445_QL70_FMwebp_.jpg" alt="Thermocouple" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/thermocouple.jpg'}else this.remove()"><img class="im" src="https://m.media-amazon.com/images/I/31ZZpqtRS9L._SX342_SY445_QL70_FMwebp_.jpg" alt="Thermistor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/thermistor.jpg'}else this.remove()"></div><h3>Types</h3>Thermocouples, thermistors, RTDs, infrared sensors.</div>
 <div class="card hot r" style="--i:3"><h3>Working principle</h3>Resistance or voltage changes proportionally with temperature.<p style="margin-top:.6em;color:var(--mut)">Thermocouples handle the highest heat; thermistors give the best sensitivity.</p></div>
 <div class="card pink r" style="--i:4"><h3>Key specs</h3><span class="big">−50 to 150°C</span><br>Accuracy ±0.5 to ±2°C</div>
 <div class="card r" style="--i:5"><h3>Applications</h3>HVAC, industrial control, medical thermometers, weather stations.</div></div></section>
@@ -172,22 +187,23 @@ h3{font-weight:700;letter-spacing:-.01em}
 <section class="slide"><p class="tag r" style="--i:0">Sensor types 2 &amp; 3</p><h2 class="r" style="--i:1">Pressure &amp; proximity</h2>
 <div class="grid" style="grid-template-columns:1fr 1fr">
 <div class="card r" style="--i:2"><img class="im" src="images/pressure.jpg" alt="Pressure sensor" loading="lazy" onerror="this.remove()"><h3>Pressure</h3><p><b>Types:</b> Piezoresistive, capacitive, strain gauge. A strain gauge changes resistance when it stretches.</p><ul style="margin-top:.8em"><li>Tyre pressure monitoring</li><li>Altitude measurement in aircraft</li><li>Industrial process control</li><li>Blood pressure monitors</li></ul></div>
-<div class="card hot r" style="--i:3"><img class="im" src="images/ultrasonic.jpg" alt="Ultrasonic sensor HC-SR04" loading="lazy" onerror="this.remove()"><h3>Proximity</h3><p><b>Types:</b> Inductive, capacitive, ultrasonic, infrared. Ultrasonic: distance = speed × echo time ÷ 2.</p><ul style="margin-top:.8em"><li>Object detection in factories</li><li>Parking assistance</li><li>Touchless faucets</li><li>Phone screen wake-up</li></ul></div></div></section>
+<div class="card hot r" style="--i:3"><img class="im" src="https://makerbazar.in/cdn/shop/articles/fgh.jpg?v=1593633765&width=500" alt="Ultrasonic sensor HC-SR04" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/ultrasonic.jpg'}else this.remove()"><h3>Proximity</h3><p><b>Types:</b> Inductive, capacitive, ultrasonic, infrared. Ultrasonic: distance = speed × echo time ÷ 2.</p><ul style="margin-top:.8em"><li>Object detection in factories</li><li>Parking assistance</li><li>Touchless faucets</li><li>Phone screen wake-up</li></ul></div></div></section>
 
 <section class="slide"><p class="tag r" style="--i:0">Sensor types 4 &amp; 5</p><h2 class="r" style="--i:1">Light &amp; motion</h2>
 <div class="grid" style="grid-template-columns:1fr 1fr">
-<div class="card r" style="--i:2"><img class="im" src="images/ldr.jpg" alt="LDR light sensor" loading="lazy" onerror="this.remove()"><h3>💡 Light</h3><p><b>Types:</b> Photodiodes, LDRs · <b style="color:var(--am)">400–700 nm</b> (visible light). An LDR's resistance drops in bright light.</p><ul style="margin-top:.8em"><li>Automatic lighting</li><li>Smartphone brightness</li><li>Solar garden lights</li><li>Security systems</li></ul></div>
-<div class="card pink r" style="--i:3"><img class="im" src="images/pir.jpg" alt="PIR motion sensor" loading="lazy" onerror="this.remove()"><h3>🏃 Motion</h3><p><b>Types:</b> PIR, ultrasonic, microwave · <b style="color:var(--am)">5–20 m</b>. PIR senses the infrared change when a warm body moves.</p><ul style="margin-top:.8em"><li>Intrusion detection</li><li>Smart lighting</li><li>Gesture recognition</li><li>Fitness trackers</li></ul></div></div></section>
+<div class="card r" style="--i:2"><img class="im" src="https://upload.wikimedia.org/wikipedia/commons/d/d3/LDR-gs-2012.jpg" alt="LDR light sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/ldr.jpg'}else this.remove()"><h3>💡 Light</h3><p><b>Types:</b> Photodiodes, LDRs · <b style="color:var(--am)">400–700 nm</b> (visible light). An LDR's resistance drops in bright light.</p><ul style="margin-top:.8em"><li>Automatic lighting</li><li>Smartphone brightness</li><li>Solar garden lights</li><li>Security systems</li></ul></div>
+<div class="card pink r" style="--i:3"><img class="im" src="https://www.electronics-lab.com/wp-content/uploads/2021/03/002-3.jpg" alt="PIR motion sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/pir.jpg'}else this.remove()"><h3>🏃 Motion</h3><p><b>Types:</b> PIR, ultrasonic, microwave · <b style="color:var(--am)">5–20 m</b>. PIR senses the infrared change when a warm body moves.</p><ul style="margin-top:.8em"><li>Intrusion detection</li><li>Smart lighting</li><li>Gesture recognition</li><li>Fitness trackers</li></ul></div></div></section>
 
 <section class="slide"><p class="tag r" style="--i:0">Sensor types 6 &amp; 7</p><h2 class="r" style="--i:1">Humidity &amp; gas sensors</h2>
 <div class="grid" style="grid-template-columns:1fr 1fr">
-<div class="card r" style="--i:2"><img class="im" src="images/dht11.jpg" alt="DHT11 humidity sensor" loading="lazy" onerror="this.remove()"><h3>💧 Humidity</h3><p><b>Types:</b> Capacitive, resistive. Moisture changes the dielectric, so capacitance changes.</p><p class="big" style="margin:.4em 0">0–100% RH</p><ul><li>Weather monitoring</li><li>HVAC control</li><li>Industrial process control</li></ul></div>
-<div class="card hot r" style="--i:3"><img class="im" src="images/mq2.jpg" alt="MQ-2 gas sensor" loading="lazy" onerror="this.remove()"><h3>🌫 Gas / air quality</h3><p><b>Detects:</b> CO₂, CO, NOₓ, O₃, particulate matter. Response time:</p><p class="big" style="margin:.4em 0">10–60 s</p><ul><li>Environmental monitoring</li><li>Industrial safety alerts</li><li>Smart building air quality</li></ul></div></div></section>
+<div class="card r" style="--i:2"><img class="im" src="https://fledge-iot.readthedocs.io/en/v2.1.0/_images/dht11.jpg" alt="DHT11 humidity sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/dht11.jpg'}else this.remove()"><h3>💧 Humidity</h3><p><b>Types:</b> Capacitive, resistive. Moisture changes the dielectric, so capacitance changes.</p><p class="big" style="margin:.4em 0">0–100% RH</p><ul><li>Weather monitoring</li><li>HVAC control</li><li>Industrial process control</li></ul></div>
+<div class="card hot r" style="--i:3"><img class="im" src="https://quartzcomponents.com/cdn/shop/products/MQ2-Gas-Sensor-Module.jpg?v=1645426240" alt="MQ-2 gas sensor" referrerpolicy="no-referrer" loading="lazy" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='images/mq2.jpg'}else this.remove()"><h3>🌫 Gas / air quality</h3><p><b>Detects:</b> CO₂, CO, NOₓ, O₃, particulate matter. Response time:</p><p class="big" style="margin:.4em 0">10–60 s</p><ul><li>Environmental monitoring</li><li>Industrial safety alerts</li><li>Smart building air quality</li></ul></div></div></section>
 
 <section class="slide"><p class="tag r" style="--i:0">Live demo</p><h2 class="r" style="--i:1">Our project: distance meter</h2>
-<div class="grid" style="grid-template-columns:1.4fr 1fr">
-<div class="card r" style="--i:2;padding:.8em"><img src="images/demo.jpg" alt="Arduino distance meter" style="width:100%;max-height:46vh;object-fit:cover;border-radius:14px;display:block" onerror="this.closest('.card').remove()"></div>
-<div class="card hot r" style="--i:3"><h3>Sensor in action</h3><ul><li>Arduino Nano + I2C LCD</li><li>Ultrasonic sensor sends a 40 kHz pulse</li><li>Echo time is measured</li><li>Distance = time × 0.034 cm/µs ÷ 2</li></ul></div></div></section>
+<div class="grid">
+<div class="card r" style="--i:2"><h3>How it measures</h3><svg viewBox="0 0 360 150" style="width:100%;margin-top:.4em" font-family="Manrope" font-size="10"><rect x="8" y="50" width="48" height="60" rx="8" fill="rgba(143,216,255,.1)" stroke="#8fd8ff"/><circle cx="32" cy="68" r="8" fill="none" stroke="#8fd8ff"/><circle cx="32" cy="94" r="8" fill="none" stroke="#e8c98a"/><text x="32" y="40" text-anchor="middle" fill="#e9f1ff">HC-SR04</text><text x="66" y="71" fill="#8fd8ff">T</text><text x="66" y="97" fill="#e8c98a">R</text><rect x="290" y="30" width="16" height="100" rx="4" fill="rgba(232,201,138,.15)" stroke="#e8c98a"/><text x="298" y="146" text-anchor="middle" fill="#e9f1ff">Object</text><path d="M80 68H286" stroke="#8fd8ff" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur=".8s" repeatCount="indefinite"/></path><path d="M286 94H80" stroke="#e8c98a" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur=".8s" repeatCount="indefinite"/></path><circle r="5" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M80 68L286 68L286 94L80 94"/></circle><text x="180" y="60" text-anchor="middle" fill="#8fd8ff">Trigger 10 µs, then 40 kHz burst</text><text x="180" y="112" text-anchor="middle" fill="#e8c98a">Echo returns after time t</text><text x="180" y="136" text-anchor="middle" fill="#e9f1ff" font-size="11">distance = (t × 340 m/s) ÷ 2</text></svg></div>
+<div class="card hot r" style="--i:3"><h3>Sensor in action</h3><ul><li>Arduino Nano + I2C LCD</li><li>Ultrasonic sensor sends a 40 kHz pulse</li><li>Echo time is measured</li><li>Distance = time × 0.034 cm/µs ÷ 2</li></ul></div>
+<div class="card r" style="--i:4;padding:.8em"><img src="images/demo.jpg" alt="Arduino distance meter" style="width:100%;max-height:40vh;object-fit:cover;border-radius:14px;display:block" onerror="this.closest('.card').remove()"></div></div></section>
 
 <section class="slide"><p class="tag r" style="--i:0">Quiz time</p><h2 class="r" style="--i:1">Test yourself</h2>
 <div class="grid">
@@ -217,7 +233,7 @@ function ui(){pn();[...dots.children].forEach((d,i)=>d.classList.toggle('a',i===
 function go(n){if(lock||n<0||n>=N||n===cur)return;lock=true;
  wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');
  const o=S[cur];o.classList.add('out');o.classList.remove('on');
- setTimeout(()=>{o.classList.remove('out');S[n].classList.add('on');cur=n;ui();burst();if(n===N-1)for(let i=0;i<5;i++)setTimeout(()=>fw(W*(.2+Math.random()*.6),H*(.2+Math.random()*.3)),i*220);S[n].querySelectorAll('h2').forEach(scr)},430);
+ setTimeout(()=>{o.classList.remove('out');S[n].classList.add('on');cur=n;ui();burst();S[n].querySelectorAll('h2').forEach(scr)},430);
  setTimeout(()=>lock=false,950)}
 const nx=()=>go(cur+1),pv=()=>go(cur-1);
 document.getElementById('nx').onclick=nx;document.getElementById('pv').onclick=pv;
@@ -293,9 +309,15 @@ function curSpider(){
 function loop(){bgLoop();f.clearRect(0,0,W,H);
  pl.x+=((M.x/W-.5)-pl.x)*.05;pl.y+=((M.y/H-.5)-pl.y)*.05;S[cur].style.translate=`${pl.x*-26}px ${pl.y*-18}px`;
  gl.x+=(M.x-gl.x)*.08;gl.y+=(M.y-gl.y)*.08;glow.style.left=gl.x+'px';glow.style.top=gl.y+'px';
- curSpider();if(cur===N-1&&performance.now()>nfw){fw(W*(.15+Math.random()*.7),H*(.12+Math.random()*.4));nfw=performance.now()+450+Math.random()*500}sparkle();requestAnimationFrame(loop)}
+ curRing();if(cur===N-1)scope();sparkle();requestAnimationFrame(loop)}
 let nfw=0;const FC=['#8fd8ff','#e8c98a','#c9a7ff','#ffffff','#ff9ec4'];
 function fw(x,y){const c=FC[Math.random()*FC.length|0],c2=FC[Math.random()*FC.length|0];for(let i=0;i<80;i++){const a=i/80*6.28,v=2+Math.random()*3.2;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%3?c:c2,g:.045,d:.011,sz:1.8})}}
+const dot=document.getElementById('dot');
+function curRing(){cs.x+=(M.x-cs.x)*.16;cs.y+=(M.y-cs.y)*.16;cur_.style.transform=`translate3d(${cs.x}px,${cs.y}px,0)`;dot.style.transform=`translate3d(${M.x}px,${M.y}px,0)`;cur_.style.opacity=dot.style.opacity=M.on?1:0}
+addEventListener('mouseover',e=>cur_.classList.toggle('h',!!(e.target.closest&&e.target.closest('.card,button,.dots i'))));
+function scope(){const t=performance.now()/1000,amp=36+(M.on?Math.abs(M.y/H-.5)*110:18);f.save();f.globalCompositeOperation='lighter';
+ [['#8fd8ff',0,1],['#e8c98a',.8,.6],['#c9a7ff',1.6,.4]].forEach(([c,p,al])=>{f.strokeStyle=c;f.globalAlpha=al*.8;f.lineWidth=2;f.shadowColor=c;f.shadowBlur=14;f.beginPath();
+ for(let x=0;x<=W;x+=6){const e=Math.sin(x/W*Math.PI),y=H*.88+Math.sin(x*.012+t*2+p)*amp*e*.6+Math.sin(x*.035-t*3)*amp*.15*e;x?f.lineTo(x,y):f.moveTo(x,y)}f.stroke()});f.restore()}
 function scr(el){const t=el.dataset.t||(el.dataset.t=el.textContent),c='01<>/#%&@';let i=0;const id=setInterval(()=>{el.textContent=[...t].map((x,k)=>k<i||x===' '?x:c[Math.random()*c.length|0]).join('');if(i++>=t.length){clearInterval(id);el.textContent=t}},30)}
 const G=(i)=>`<svg viewBox="0 0 200 200">${i}</svg>`,rp=`<circle class="rip" cx="100" cy="100" r="70"/><circle class="rip" style="animation-delay:.85s" cx="100" cy="100" r="70"/><circle class="rip" style="animation-delay:1.7s" cx="100" cy="100" r="70"/>`;
 const ART=[null,
@@ -308,13 +330,13 @@ G('<circle cx="100" cy="110" r="70"/><path d="M45 140l8-5M60 80l8 5M100 45v10M14
 G('<circle cx="100" cy="100" r="26"/><g class="sp"><path d="M100 30v20M100 150v20M30 100h20M150 100h20M50 50l14 14M136 136l14 14M150 50l-14 14M64 136l-14 14"/></g>'+rp),
 G('<path d="M100 30C100 30 55 90 55 120a45 45 0 0 0 90 0C145 90 100 30 100 30Z"/><circle class="bub" cx="85" cy="140" r="5"/><circle class="bub" style="animation-delay:1s" cx="110" cy="150" r="7"/><circle class="bub" style="animation-delay:2s" cx="125" cy="135" r="4"/>'),
 G(rp+'<g class="sp"><path d="M100 100L100 25"/></g><circle cx="100" cy="100" r="5"/>')];
-var NOTES=[['Saurabh','Intro: topic, group and professor.'],['Saurabh','Sensor = physical quantity to electrical signal.'],['Samar','Signal path: input, conditioning, ADC, digital system.'],['Samar','Active needs power (thermistor). Passive makes its own signal (thermocouple).'],['Parth','Analog is continuous, digital is 0/1. Point at the waves.'],['Parth','Temperature: thermocouple, thermistor, RTD, IR. Range -50 to 150 C.'],['Sairaj','Pressure and proximity: types and real examples.'],['Sairaj','Light (400-700 nm) and motion (PIR, 5-20 m).'],['Rupesh','Humidity 0-100% RH, gas sensors CO2/CO/NOx/O3.'],['Rupesh','Our Arduino project: ultrasonic + LCD demo.'],['All','Quiz: let the audience click an option.'],['Rupesh','Selection criteria and future trends.'],['All','Thank you + Q&A.']];
+var NOTES=[['Saurabh','Intro: topic, group and professor.'],['Saurabh','Sensor = physical quantity to electrical signal.'],['Saurabh','Sensors in your phone: relatable examples.'],['Samar','Signal path: input, conditioning, ADC, digital system.'],['Samar','Active needs power (thermistor). Passive makes its own signal (thermocouple).'],['Parth','Analog is continuous, digital is 0/1. Point at the waves.'],['Parth','Temperature: thermocouple, thermistor, RTD, IR. Range -50 to 150 C.'],['Sairaj','Pressure and proximity: types and real examples.'],['Sairaj','Light (400-700 nm) and motion (PIR, 5-20 m).'],['Rupesh','Humidity 0-100% RH, gas sensors CO2/CO/NOx/O3.'],['Rupesh','Our Arduino project: ultrasonic + LCD demo.'],['All','Quiz: let the audience click an option.'],['Rupesh','Selection criteria and future trends.'],['All','Thank you + Q&A.']];
 var t0=0,tm;
 function pn(){const p=document.getElementById('pres');if(!p||!NOTES)return;const n=NOTES[cur]||['-','-'];const e=t0?Math.floor((Date.now()-t0)/1000):0;
  p.innerHTML=`<div class="t">${String(e/60|0).padStart(2,'0')}:${String(e%60).padStart(2,'0')}</div>Slide <b>${cur+1}/${N}</b> · bolega: <b>${n[0]}</b><p style="margin-top:.5em">${n[1]}</p><p style="color:var(--mut);margin-top:.5em">Agla: ${(NOTES[cur+1]||['-','end'])[0]}</p>`}
 addEventListener('keydown',e=>{if(e.key==='p'||e.key==='P'){const p=document.getElementById('pres');p.classList.toggle('on');if(p.classList.contains('on')){if(!t0)t0=Date.now();clearInterval(tm);tm=setInterval(pn,1000);pn()}else clearInterval(tm)}});
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{if(b.dataset.c){b.classList.add('ok');const r=b.getBoundingClientRect();for(let i=0;i<30;i++){const a=Math.random()*6.28,v=Math.random()*5+1;sparks.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:'#28dc78'})}}else b.classList.add('no')});
-ART.splice(9,0,null,null);S.forEach((e,i)=>{e.dataset.n=String(i+1).padStart(2,'0');if(ART[i]){const d=document.createElement('div');d.className='art';d.innerHTML=ART[i];e.prepend(d)}});
+ART.splice(2,0,null);ART.splice(10,0,null,null);S.forEach((e,i)=>{e.dataset.n=String(i+1).padStart(2,'0');if(ART[i]){const d=document.createElement('div');d.className='art';d.innerHTML=ART[i];e.prepend(d)}});
 addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
 scr(S[0].querySelector('p.tag'));
 loop();
